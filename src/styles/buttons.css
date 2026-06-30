@@ -1,0 +1,139 @@
+/* Unified button system. Use a `.btn` base + one variant + optional size.
+   Variants: primary (accent action), secondary (neutral), warning (stop),
+   danger (destructive), ghost (low-emphasis text-only). Sizes: sm, lg. */
+
+:root {
+  --accent: #6c8cff;
+  --accent-strong: #8aa3ff;
+  --warning: #f0a13a;
+  --warning-strong: #f6b455;
+  --danger: #ff6868;
+  --danger-soft: rgba(255, 80, 80, 0.16);
+  --surface: rgba(255, 255, 255, 0.08);
+  --surface-strong: rgba(255, 255, 255, 0.14);
+  --text-muted: #aab2c5;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 9px 16px;
+  font: inherit;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.06s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, var(--accent-strong), var(--accent));
+  color: white;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 6px 18px rgba(108, 140, 255, 0.32);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #9bb1ff, #7a97ff);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: white;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-strong);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.btn-warning {
+  background: linear-gradient(180deg, var(--warning-strong), var(--warning));
+  color: #1a1408;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2) inset, 0 6px 18px rgba(240, 161, 58, 0.28);
+}
+
+.btn-warning:hover:not(:disabled) {
+  background: linear-gradient(180deg, #f8c074, #f4ad4a);
+}
+
+.btn-danger {
+  background: var(--danger-soft);
+  color: #ffb4b4;
+  border-color: rgba(255, 110, 110, 0.22);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: rgba(255, 80, 80, 0.26);
+  border-color: rgba(255, 110, 110, 0.4);
+}
+
+.btn-ghost {
+  color: var(--text-muted);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface);
+  color: white;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 10px;
+}
+
+.btn-lg {
+  padding: 12px 22px;
+  font-size: 15px;
+  border-radius: 14px;
+}
+
+/* Segmented control built from buttons. */
+.btn-group {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.btn-group .btn {
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 13px;
+  background: transparent;
+  border: 0;
+  color: var(--text-muted);
+  box-shadow: none;
+}
+
+.btn-group .btn.is-active {
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 4px 12px rgba(108, 140, 255, 0.32);
+}
